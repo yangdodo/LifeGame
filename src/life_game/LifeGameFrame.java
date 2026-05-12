@@ -1,4 +1,5 @@
 package life_game;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -30,7 +31,7 @@ public class LifeGameFrame extends JFrame {
         controlPanel.addStartListener(e -> gameTimer.start());
         controlPanel.addPauseListener(e -> gameTimer.stop());
         controlPanel.addStepListener(e -> {
-            gameTimer.stop(); // 单步时先停止自动
+            gameTimer.stop();
             tickAction.actionPerformed(new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "step"));
         });
         controlPanel.addResetListener(e -> {
@@ -41,6 +42,39 @@ public class LifeGameFrame extends JFrame {
             controlPanel.setAliveCount(0);
             gamePanel.repaint();
         });
+
+        // 预设图案监听
+        controlPanel.addGliderListener(e -> {
+            gameTimer.stop();                        // 安全起见先停止演化
+            Grid grid = gamePanel.getGrid();
+            grid.clear();
+            PatternLibrary.placeGlider(grid, 5, 5);
+            generation = 0;
+            controlPanel.setGeneration(0);
+            controlPanel.setAliveCount(grid.aliveCount());
+            gamePanel.repaint();
+        });
+        controlPanel.addBlinkerListener(e -> {
+            gameTimer.stop();
+            Grid grid = gamePanel.getGrid();
+            grid.clear();
+            PatternLibrary.placeBlinker(grid, 18, 20);
+            generation = 0;
+            controlPanel.setGeneration(0);
+            controlPanel.setAliveCount(grid.aliveCount());
+            gamePanel.repaint();
+        });
+        controlPanel.addGosperListener(e -> {
+            gameTimer.stop();
+            Grid grid = gamePanel.getGrid();
+            grid.clear();
+            PatternLibrary.placeGosperGun(grid, 8, 8);
+            generation = 0;
+            controlPanel.setGeneration(0);
+            controlPanel.setAliveCount(grid.aliveCount());
+            gamePanel.repaint();
+        });
+
         controlPanel.addSpeedChangeListener(e -> gameTimer.setInterval(controlPanel.getSpeed()));
 
         // 布局
@@ -52,3 +86,4 @@ public class LifeGameFrame extends JFrame {
         setVisible(true);
     }
 }
+

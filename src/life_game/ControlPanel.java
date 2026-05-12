@@ -8,6 +8,9 @@ public class ControlPanel extends JPanel {
     private JButton pauseBtn;
     private JButton stepBtn;
     private JButton resetBtn;
+    private JButton gliderBtn;
+    private JButton blinkerBtn;
+    private JButton gosperBtn;
     private JSlider speedSlider;
     private JLabel genLabel;
     private JLabel aliveLabel;
@@ -20,6 +23,7 @@ public class ControlPanel extends JPanel {
         gbc.insets = new Insets(4, 8, 4, 8);
         gbc.gridwidth = GridBagConstraints.REMAINDER;
 
+        // 运行控制按钮
         startBtn = new JButton("▶ 开始");
         pauseBtn = new JButton("⏸ 暂停");
         stepBtn = new JButton("⏭ 单步");
@@ -29,6 +33,15 @@ public class ControlPanel extends JPanel {
         add(pauseBtn, gbc);
         add(stepBtn, gbc);
         add(resetBtn, gbc);
+
+        // 预设图案按钮
+        gliderBtn = new JButton("🔹 滑翔机");
+        blinkerBtn = new JButton("🔸 振荡子");
+        gosperBtn = new JButton("🔺 高斯帕机枪");
+        add(new JLabel("预设图案"), gbc);
+        add(gliderBtn, gbc);
+        add(blinkerBtn, gbc);
+        add(gosperBtn, gbc);
 
         // 速度滑块
         speedSlider = new JSlider(JSlider.HORIZONTAL, 30, 1000, 200);
@@ -45,6 +58,7 @@ public class ControlPanel extends JPanel {
         add(aliveLabel, gbc);
     }
 
+    // 已有的监听器注册方法
     public void addStartListener(ActionListener l) { startBtn.addActionListener(l); }
     public void addPauseListener(ActionListener l) { pauseBtn.addActionListener(l); }
     public void addStepListener(ActionListener l) { stepBtn.addActionListener(l); }
@@ -55,4 +69,9 @@ public class ControlPanel extends JPanel {
     public int getSpeed() { return speedSlider.getValue(); }
     public void setGeneration(int gen) { generation = gen; genLabel.setText("代数: " + gen); }
     public void setAliveCount(int cnt) { aliveLabel.setText("存活: " + cnt); }
+
+    // 新添加的预设按钮监听器注册
+    public void addGliderListener(ActionListener l) { gliderBtn.addActionListener(l); }
+    public void addBlinkerListener(ActionListener l) { blinkerBtn.addActionListener(l); }
+    public void addGosperListener(ActionListener l) { gosperBtn.addActionListener(l); }
 }
